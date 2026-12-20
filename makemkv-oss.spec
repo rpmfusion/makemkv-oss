@@ -84,6 +84,9 @@ Library and header files for applications using libmmbd.
 %autosetup
 
 %build
+# Broken aliasing in 2.1.0
+# See https://github.com/flathub/com.makemkv.MakeMKV/pull/129
+export CFLAGS="%{optflags} -fno-strict-aliasing"
 %configure
 %make_build ENABLE_DEBUG=yes
 
